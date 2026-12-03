@@ -51,7 +51,7 @@
   // Tile types stored in run.tiles.
   const WALL = 0, FLOOR = 1, SPIKE = 2;
   // Canvas colours (the HTML/CSS colours are in style.css).
-  const COLOR = { void: '#05070d', floorA: '#1b2340', floorB: '#182039', wall: '#3f4d7e', wallTop: '#5668a3', wallDark: '#2c3760', spike: '#c3cbe0', fog: 'rgba(5,7,13,.62)' };
+  const COLOR = { void: '#070504', floorA: '#2a2119', floorB: '#251d16', wall: '#5b4636', wallTop: '#7a5f48', wallDark: '#3b2d22', spike: '#d9d2c5', fog: 'rgba(8,6,5,.62)' };
   const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
   /* ---------- saved data ---------- */

@@ -1,18 +1,24 @@
 /* Dungeon Escape styles. Colours live in the :root variables below, so you can re-theme the whole game from one place. */
+/* THEME: Torchlit Stone (warm browns / ember orange, serif lettering) (colours + look updated; layout/behaviour unchanged unless noted below). */
 /* Layout is mobile-first: the map is min(96vw, 560px) wide, so it shrinks to fit any phone and stops growing on desktop. */
 /* (The dungeon itself is drawn on a <canvas> by script.js — its colours are defined at the top of script.js, not here.) */
 
 /* Design tokens. --w is the width of the map and of the controls under it. */
 :root {
-  --bg: #0b1220;
-  --card: #131c31;
-  --line: #24304d;
-  --text: #e8eefc;
-  --muted: #93a0bd;
-  --accent: #4f8cff;
+  --bg: #120d0a;
+  --card: #231a14;
+  --line: #4a3626;
+  --text: #f6ead7;
+  --muted: #b8a285;
+  --accent: #e8892b;
   --good: #2ea44f;
   --bad: #e5484d;
-  --w: min(96vw, 560px);
+  --on-accent: #1f1000;   /* text colour used on accent-coloured buttons */
+  --focus: #ffffff;           /* keyboard focus ring colour */
+  /* Map width: up to 680px on a big desktop screen, but never wider than the window height allows (13:11 map + controls).
+     On short screens (e.g. a phone held sideways) it falls back to the original 560px. */
+  --w: min(96vw, 680px, max(560px, calc((100vh - 330px) * 1.18)));
+  --w: min(96vw, 680px, max(560px, calc((100dvh - 330px) * 1.18)));
 }
 /* Reset: padding/borders count inside element widths (easier sizing); hide the grey flash when tapping on iOS/Android. */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -26,32 +32,32 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(1200px 600px at 50% -10%, #3a2250 0%, transparent 60%),
-    linear-gradient(180deg, #0b1220, #0e1730);
+    radial-gradient(1200px 600px at 50% -10%, #6b2e10 0%, transparent 60%),
+    linear-gradient(180deg, #120d0a, #1a120d);
   touch-action: manipulation;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 /* Makes the HTML [hidden] attribute always win over display rules (used to show/hide the overlay from JavaScript). */
 [hidden] { display: none !important; }
 /* Centred single-column layout. */
-.app { width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.app { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
 /* ---------- header / controls ---------- */
 header { text-align: center; }
 /* Gradient-filled title text. */
 h1 {
   margin: 0; font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: .5px; line-height: 1.1;
-  background: linear-gradient(90deg, #ffb454, #ff6b9a);
+  background: linear-gradient(90deg, #ffd27a, #e8892b);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
 /* Segmented button group (like a radio toggle). aria-pressed="true" marks the chosen button. */
-.seg { display: flex; gap: 4px; padding: 4px; background: #0d1526; border-radius: 12px; border: 1px solid var(--line); width: var(--w); }
+.seg { display: flex; gap: 4px; padding: 4px; background: #190f0a; border-radius: 12px; border: 1px solid var(--line); width: var(--w); }
 .seg button {
   flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent;
   color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
 }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
 /* Status bar above the map: each .chip is one piece of info (floor, hearts, coins…). */
 .hud { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: var(--w); }
@@ -63,10 +69,10 @@ h1 {
 .board-wrap { position: relative; width: var(--w); }
 /* The canvas fills the width; script.js sets its height (13 columns × 11 rows) and its drawing resolution for sharp pictures. */
 canvas#board {
-  display: block; width: 100%; background: #05070d; border: 3px solid #6a7aa6; border-radius: 12px;
+  display: block; width: 100%; background: #070504; border: 3px solid #8a6a4a; border-radius: 12px;
   box-shadow: 0 14px 34px rgba(0,0,0,.45); touch-action: none;   /* touch-action: none lets swipes move the hero instead of scrolling the page */
 }
-.msg { min-height: 1.4em; margin: -4px 0; font-weight: 600; color: #cdd7f1; text-align: center; font-size: .95rem; padding: 0 6px; }
+.msg { min-height: 1.4em; margin: -4px 0; font-weight: 600; color: #e8d8bd; text-align: center; font-size: .95rem; padding: 0 6px; }
 
 /* ---------- on-screen arrow pad ---------- */
 /* 3 columns × 3 rows: up on top, left / wait / right in the middle, down at the bottom (placed with grid-template-areas). */
@@ -94,23 +100,23 @@ canvas#board {
 .overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 12px; padding: 16px; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  background: rgba(8,13,26,.9); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .3s both;
+  background: rgba(18,10,6,.92); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .3s both;
 }
 @keyframes fade { from { opacity: 0; } }
 .overlay h3 { margin: 0; font-size: 1.8rem; }
-.overlay p { margin: 0; color: #cdd7f1; line-height: 1.45; font-size: .98rem; }
+.overlay p { margin: 0; color: #e8d8bd; line-height: 1.45; font-size: .98rem; }
 .overlay .big { font-size: 2.6rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #ffcf8a; }
 .overlay .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 .overlay .btn { flex: none; min-width: 150px; }
-.legend { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 16px; justify-content: center; text-align: left; font-size: .9rem; color: #cdd7f1; }
+.legend { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 16px; justify-content: center; text-align: left; font-size: .9rem; color: #e8d8bd; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.chips span { background: #0d1526; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .85rem; }
+.chips span { background: #190f0a; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .85rem; }
 
 /* ---------- buttons / scoreboard ---------- */
 .btns { display: flex; gap: 8px; width: var(--w); }
 .btn {
   flex: 1; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--accent);
-  background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; cursor: pointer;
 }
 .btn.alt { background: transparent; color: var(--text); border-color: var(--line); }
 .btn.full { width: 100%; flex: none; }
@@ -119,14 +125,14 @@ canvas#board {
 .panel h2 { margin: 0 0 12px; font-size: 1rem; color: var(--muted); font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
 /* Scoreboard tiles (3 columns). */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.stat { background: #0d1526; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.stat { background: #190f0a; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
 .stat b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .stat span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
 .hint-text { text-align: center; color: var(--muted); font-size: .8rem; line-height: 1.5; margin: 0; width: var(--w); }
-.hint-text b { color: #cdd7f1; font-weight: 600; }
+.hint-text b { color: #e8d8bd; font-weight: 600; }
 
 /* Keyboard focus ring for buttons. */
-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Respect people who turn off animations in their device settings. */
 @media (prefers-reduced-motion: reduce) { .overlay { animation: none; } }
@@ -134,7 +140,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* ---------- "Back to games" link ----------
    Sits at the very top of every game. The link target is set in index.html (look for class="back-link").
    It is at least 44px tall so it is easy to tap on a phone. The nav max-width matches the game's own .app width so the button lines up with the content. */
-.back-nav { width: 100%; max-width: 600px; margin: 0 auto 6px; }
+.back-nav { width: 100%; max-width: 720px; margin: 0 auto 6px; }
 .back-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text);
@@ -146,3 +152,10 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Very narrow phones: slightly smaller status chips so all five fit on one line. */
 @media (max-width: 400px) { .hud { gap: 4px; } .chip { padding: 5px 8px; font-size: .85rem; } }
+
+/* ---------- THEME EXTRAS: Torchlit Stone (warm browns / ember orange, serif lettering) ----------
+   Extra styling that gives this game its own personality. Safe to delete if you ever want the plain look back. */
+/* Old-fashioned serif lettering for the title and cards. */
+h1, .overlay h3 { font-family: Georgia, "Times New Roman", serif; }
+h1 { letter-spacing: 1.5px; font-weight: 800; filter: drop-shadow(0 0 10px rgba(232,137,43,.4)); }
+canvas#board { box-shadow: 0 0 0 1px rgba(232,137,43,.35), 0 0 28px rgba(232,137,43,.18), 0 14px 34px rgba(0,0,0,.5); }
