@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Files in this folder: index.html (structure, this file) · style.css (looks) · script.js (behaviour). Keep them together. -->
+<!-- Page layout for Dungeon Escape. The dungeon is drawn on a <canvas> by script.js; everything else (buttons, scoreboard) is normal HTML. -->
+<!-- This is a 100% static page: no server, no build step, no external files — it works on GitHub Pages / Cloudflare Pages as-is. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the page fit phone screens (and lets it use the full screen on notched phones). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Dungeon Escape</title>
+<!-- Looks: all colours, sizes and animations are in style.css. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- BACK BUTTON: change href to wherever your games menu / home page lives on your site -->
+<nav class="back-nav"><a class="back-link" href="../index.html">&larr; All games</a></nav>
+
+<div class="app">
+  <header>
+    <h1>Dungeon Escape</h1>
+    <p class="sub">Find the key on every floor and reach the exit!</p>
+  </header>
+
+  <!-- Difficulty picker (data-diff is read by script.js). Changing it starts a new adventure. -->
+  <div class="seg" id="diffSeg" role="group" aria-label="Difficulty">
+    <button data-diff="easy" aria-pressed="false">Easy</button>
+    <button data-diff="normal" aria-pressed="true">Normal</button>
+    <button data-diff="hard" aria-pressed="false">Hard</button>
+  </div>
+
+  <!-- Status bar: floor, hearts, coins, key, sword. Filled in by script.js. -->
+  <div class="hud" id="hud" aria-live="polite"></div>
+
+  <!-- The dungeon. #board is the canvas script.js draws on; #overlay = start / win / game-over card (hidden until needed). -->
+  <div class="board-wrap" id="boardWrap">
+    <canvas id="board" role="img" aria-label="Dungeon map. Use the arrow keys, the on-screen arrows or swipe to move."></canvas>
+    <div class="overlay" id="overlay" hidden></div>
+  </div>
+
+  <div class="msg" id="msg" aria-live="polite"></div>
+
+  <!-- On-screen arrow pad for phones (the middle button waits one turn). Keyboard and swipe work too. -->
+  <div class="dpad" id="dpad" role="group" aria-label="Move">
+    <button data-dx="0" data-dy="-1" class="up" aria-label="Up">▲</button>
+    <button data-dx="-1" data-dy="0" class="left" aria-label="Left">◀</button>
+    <button data-dx="0" data-dy="0" class="wait" aria-label="Wait one turn">⏳</button>
+    <button data-dx="1" data-dy="0" class="right" aria-label="Right">▶</button>
+    <button data-dx="0" data-dy="1" class="down" aria-label="Down">▼</button>
+  </div>
+
+  <div class="btns">
+    <button class="btn" id="newBtn">New adventure</button>
+    <button class="btn alt" id="soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊 Sound</button>
+  </div>
+
+  <!-- Scoreboard (filled in by script.js). -->
+  <section class="panel">
+    <h2>Scoreboard</h2>
+    <div class="stats" id="stats"></div>
+    <button class="btn alt full" id="resetScores">Reset scoreboard</button>
+  </section>
+
+  <!-- How-to-play hint. -->
+  <p class="hint-text"><b>Move</b> with the arrow buttons, <b>swipe</b> on the map, or use the <b>arrow keys / WASD</b> (Space = wait). Grab the <b>🔑 key</b>, then step on the <b>🚪 door</b>. Bump a monster with a <b>🗡️ sword</b> to defeat it — without one, run away!</p>
+</div>
+
+<!-- All the game logic lives in script.js (loaded last so the page elements above already exist). -->
+<script src="script.js"></script>
+</body>
+</html>
